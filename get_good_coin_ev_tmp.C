@@ -31,7 +31,10 @@ const double Mp = 0.938272;
 // --- Basic ---
 // ---
 // 1. list of analysis cuts to apply
-std::string anacuts = "(P.gtr.p<=2.9||P.hgcer.npeSum>1)&&P.aero.npeSum>2&&H.cer.npeSum>2&&H.cal.etottracknorm>0.7&&P.cal.etottracknorm<0.8&&abs(P.gtr.dp-5.)<15.&&abs(H.gtr.dp)<8.";
+//std::string anacuts = "P.gtr.dp > -20. && P.gtr.dp < 10";
+//std::string anacuts = "abs(P.gtr.dp+5.)<15";
+std::string anacuts = "(P.gtr.p<=2.9||P.hgcer.npeSum>1)&&P.aero.npeSum>2&&H.cer.npeSum>2&&H.cal.etottracknorm>0.7&&P.cal.etottracknorm<0.8&&P.gtr.dp > -15 && P.gtr.dp < 10.&&abs(H.gtr.dp)<8.";
+//std::string anacuts = "(P.hgcer.npeSum>1)&&P.aero.npeSum>2&&H.cer.npeSum>2&&H.cal.etottracknorm>0.7&&P.cal.etottracknorm<0.8&&abs(P.gtr.dp-5.)<15.&&abs(H.gtr.dp)<8.";
 // 2. histo ranges - Convention: {nbin,hmin,hmax}
 std::vector<double> hcoin_range{160,10,90};
 std::vector<double> hQ2_range{200,0.1,10},hx_range{200,0.01,1.2},hW_range{200,0.1,5},hz_range{200,0.01,1.2},hMMpi_range{200,-0.5,8};
@@ -51,6 +54,7 @@ bool isfixedmean = true;
 double fixedcmean = 51.3; //ns
 // --- **** ---
 // --- **** ---
+
 
 // Utility functions
 TF1* FitCoinPeak(TH1F *h);
@@ -73,7 +77,7 @@ double getMMCut(TString tarName, TString QVal);
 bool is_50k = false;
 
 // Main function
-int get_good_coin_ev_tmp(int rnum,                 // Run number to analyze
+int get_good_coin_ev(int rnum,                 // Run number to analyze
 		     int nevent=-1,            // # of events replayed
 		     double descoinev=100000., // desired number of real coin events
 		     std::string indirroot="ROOTfiles", // Path to directory containing input ROOT file
@@ -108,11 +112,9 @@ int get_good_coin_ev_tmp(int rnum,                 // Run number to analyze
    double MA = 0.938272;
    if (data_rdf.HasColumn("H.kin.primary.MA"))
    {
-      double MA = data_rdf.Filter(anacuts).Mean("H.kin.primary.MA").GetValue(); 
+      MA = data_rdf.Filter(anacuts).Mean("H.kin.primary.MA").GetValue(); 
    }
    else {std::cout << "primary.MA does not exist\n"; }
- 
-
   
   double Q2mean = data_rdf.Filter(anacuts).Mean("H.kin.primary.Q2").GetValue();
   double TrgMass = ExtractValueFromReportFile(inrepfile, "Target mass (amu)", ':', 0);
@@ -134,8 +136,6 @@ int get_good_coin_ev_tmp(int rnum,                 // Run number to analyze
   QVal = Q2mean < 6 ? "5" : (Q2mean < 7 ? "6.5" : (Q2mean < 8 ? "7.5" : "8.5"));
   
   std::cout << "Q2 Value is: " << Q2mean << '\n';
- 
-
   // determine nuclear mass  
   MA = getMA(tarName);
    
@@ -170,7 +170,11 @@ auto calc_em = [Ein, Mrecoil](double epx, double epy, double epz, double ep,
 std::string MM="sqrt(-H.kin.primary.Q2+pow("+(std::string)Form("%f", MA)+",2)+.139*.139+2*H.kin.primary.nu*"+(std::string)Form("%f", MA)+ "-2*"+Epi+"*"+(std::string)Form("%f", MA)+ "-2*H.kin.primary.nu*"+Epi+"+2*sqrt(H.kin.primary.Q2+pow(H.kin.primary.nu,2))*P.gtr.p*cos(P.kin.secondary.th_xq))";
  
  std::string MMcut="&&(MM<"+(std::string)Form("%f", MMcutvalue)+")";
- std::string anacutsMM = anacuts+MMcut;
+ std::string hgcer_geom_cut = "&&!(abs(P.hgcer.xAtCer-1.1)<7&&abs((P.hgcer.xAtCer-1.1)*(P.hgcer.yAtCer-1.33))<7)";
+
+ std::string anacutsMM = anacuts+MMcut+hgcer_geom_cut;
+ std::string hgcer_geom_effcut = "P.aero.npeSum>2&&H.cer.npeSum>2&&H.cal.etottracknorm>0.7&&P.cal.etottracknorm<0.8&&abs(P.gtr.dp-5.)<15.&&abs(H.gtr.dp)<8."+MMcut+hgcer_geom_cut;
+ 
   
   auto data_rdf_raw = data_rdf.Define("z",z.c_str())
     .Define("ptx",ptx.c_str())
@@ -181,6 +185,25 @@ std::string MM="sqrt(-H.kin.primary.Q2+pow("+(std::string)Form("%f", MA)+",2)+.1
     .Define("Emiss", calc_em,
       {"H.gtr.px", "H.gtr.py", "H.gtr.pz", "H.gtr.p", "P.gtr.px", "P.gtr.py", "P.gtr.pz", "P.gtr.p"});
 
+
+
+
+// ---- HGC geometry cut + efficiency calculation ----
+
+  auto hgcer_matched = data_rdf_raw.Filter(("P.hgcer.totNumTracksMatched>0 && " + hgcer_geom_effcut).c_str());
+  auto hgcer_fired   = data_rdf_raw.Filter(("P.hgcer.totNumTracksFired>0 && "  + hgcer_geom_effcut).c_str());
+
+  double nMatched = *hgcer_matched.Count();
+  double nFired   = *hgcer_fired.Count();
+  double hgcer_eff = (nMatched > 0) ? nFired / nMatched : 0.;
+  double hgcer_eff_err = (nMatched > 0) ? sqrt(hgcer_eff*(1.-hgcer_eff)/nMatched) : 0.;
+
+   std::cout << "------" << std::endl;
+  std::cout << " SHMS HGC Efficiency (geom cut applied): " 
+            << hgcer_eff << " +/- " << hgcer_eff_err 
+            << "  (" << nFired << "/" << nMatched << ")" << std::endl;
+  std::cout << "------" << std::endl;
+  
  // if (MA < 1.)
  // {anacuts += "&&(MM < 1.05)" ;}
 
@@ -284,24 +307,16 @@ std::string MM="sqrt(-H.kin.primary.Q2+pow("+(std::string)Form("%f", MA)+",2)+.1
     .Histo2D({"h2pbetaVScoin","",int(hcoin_range[0]),hcoin_range[1],hcoin_range[2],100,0.2,1.4},coinTbranch.c_str(),"P.gtr.beta")->Clone();    
   h2pbetaVScoin->SetStats(0);
   h2pbetaVScoin->GetYaxis()->SetTitle("SHMS #beta"); h2pbetaVScoin->GetYaxis()->CenterTitle();  
-  h2pbetaVScoin->GetXaxis()->SetTitle("e-#pi Coincidence Time (ns)"); h2pbetaVScoin->GetXaxis()->CenterTitle();  
- 
+  h2pbetaVScoin->GetXaxis()->SetTitle("e-#pi Coincidence Time (ns)"); h2pbetaVScoin->GetXaxis()->CenterTitle();
 
-// calculating HGC efficiency after applying cut for the hole 
-auto df_geomcut = data_rdf.Define("hgcer_geom_ok",
-    "abs(P.hgcer.xAtCer-1.1) < 7.0 && abs((P.hgcer.xAtCer-1.1)*(P.hgcer.yAtCer-1.33)) < 7.0");
+   TH1F *Smom = (TH1F*)data_rdf_raw.Filter(anacuts + hgcer_geom_cut + MMcut).Histo1D({"pdelta","",400,-20,10},"P.gtr.dp")->Clone();
+  Smom->GetXaxis()->SetTitle("pdelta");
 
-auto matched = df_geomcut.Filter("P.hgcer.numTracksMatched[0]>0 && hgcer_geom_ok");
-auto fired   = df_geomcut.Filter("P.hgcer.numTracksFired[0]>0 && hgcer_geom_ok");
-
- double eff = (double)*fired.Count() /(double)* matched.Count();
-
-std::cout << "HGC efficiency after applying Hole cut: " << eff << '\n';
-
-
-  //if(!hMM_norm || !hMM) {std::cout << "could not generate missing mass plot\n"; } 
+    //if(!hMM_norm || !hMM) {std::cout << "could not generate missing mass plot\n"; } 
   
   // Plotting and fitting the coin time histo
+  //TCanvas* c1 = new TCanvas("c", "c", 1000, 1000);
+  //Smom->Draw();
   TCanvas *ccoin = new TCanvas("ccoin","ccoin",1500,600);
   ccoin->Divide(2,1);  
   ccoin->cd(1);
@@ -1002,20 +1017,20 @@ double getMMCut(TString tarName, TString QVal)
   else if (QVal=="6.5"){
     if (tarName == "H") {return 1.05; }
     if (tarName == "ld2") {return 2.29;}
-    if (tarName == "C") {return 11.79; }
-    if (tarName == "Cu") {return 59.24;}
+    if (tarName == "C") {return 11.6;}//11.79; }
+    if (tarName == "Cu") {return 59.0;}//59.24;}
   }
   else if (QVal=="7.5"){
     if (tarName == "H") {return 1.05; }
-    if (tarName == "ld2") {return 2.28;}
-    if (tarName == "C") {return 11.77; }
-    if (tarName == "Cu") {return 59.21;}
+    if (tarName == "ld2") {return 2.1;}
+    if (tarName == "C") {return 11.6;}
+    if (tarName == "Cu") {return 59.0;}
   }
   else if (QVal=="8.5"){
     if (tarName == "H") {return 1.05; }
-    if (tarName == "ld2") {return 2.27;}
-    if (tarName == "C") {return 11.75; }
-    if (tarName == "Cu") {return 59.2;}
+    if (tarName == "ld2") {return 2.1;}
+    if (tarName == "C") {return 11.6;}
+    if (tarName == "Cu") {return 59.0;}
   }
   else {return 100.0;}
   

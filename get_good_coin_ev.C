@@ -31,7 +31,9 @@ const double Mp = 0.938272;
 // --- Basic ---
 // ---
 // 1. list of analysis cuts to apply
-std::string anacuts = "(P.gtr.p<=2.9||P.hgcer.npeSum>1)&&P.aero.npeSum>2&&H.cer.npeSum>2&&H.cal.etottracknorm>0.7&&P.cal.etottracknorm<0.8&&abs(P.gtr.dp-5.)<15.&&abs(H.gtr.dp)<8.";
+//std::string anacuts = "P.gtr.dp > -20. && P.gtr.dp < 10";
+//std::string anacuts = "abs(P.gtr.dp+5.)<15";
+std::string anacuts = "(P.gtr.p<=2.9||P.hgcer.npeSum>1)&&P.aero.npeSum>2&&H.cer.npeSum>2&&H.cal.etottracknorm>0.7&&P.cal.etottracknorm<0.8&&P.gtr.dp > -15 && P.gtr.dp < 10.&&abs(H.gtr.dp)<8.";
 //std::string anacuts = "(P.hgcer.npeSum>1)&&P.aero.npeSum>2&&H.cer.npeSum>2&&H.cal.etottracknorm>0.7&&P.cal.etottracknorm<0.8&&abs(P.gtr.dp-5.)<15.&&abs(H.gtr.dp)<8.";
 // 2. histo ranges - Convention: {nbin,hmin,hmax}
 std::vector<double> hcoin_range{160,10,90};
@@ -134,8 +136,6 @@ int get_good_coin_ev(int rnum,                 // Run number to analyze
   QVal = Q2mean < 6 ? "5" : (Q2mean < 7 ? "6.5" : (Q2mean < 8 ? "7.5" : "8.5"));
   
   std::cout << "Q2 Value is: " << Q2mean << '\n';
- 
-
   // determine nuclear mass  
   MA = getMA(tarName);
    
@@ -184,6 +184,8 @@ std::string MM="sqrt(-H.kin.primary.Q2+pow("+(std::string)Form("%f", MA)+",2)+.1
     .Define("MM",MM.c_str())
     .Define("Emiss", calc_em,
       {"H.gtr.px", "H.gtr.py", "H.gtr.pz", "H.gtr.p", "P.gtr.px", "P.gtr.py", "P.gtr.pz", "P.gtr.p"});
+
+
 
 
 // ---- HGC geometry cut + efficiency calculation ----
@@ -305,12 +307,16 @@ std::string MM="sqrt(-H.kin.primary.Q2+pow("+(std::string)Form("%f", MA)+",2)+.1
     .Histo2D({"h2pbetaVScoin","",int(hcoin_range[0]),hcoin_range[1],hcoin_range[2],100,0.2,1.4},coinTbranch.c_str(),"P.gtr.beta")->Clone();    
   h2pbetaVScoin->SetStats(0);
   h2pbetaVScoin->GetYaxis()->SetTitle("SHMS #beta"); h2pbetaVScoin->GetYaxis()->CenterTitle();  
-  h2pbetaVScoin->GetXaxis()->SetTitle("e-#pi Coincidence Time (ns)"); h2pbetaVScoin->GetXaxis()->CenterTitle();  
- 
+  h2pbetaVScoin->GetXaxis()->SetTitle("e-#pi Coincidence Time (ns)"); h2pbetaVScoin->GetXaxis()->CenterTitle();
 
-  if(!hMM_norm || !hMM) {std::cout << "could not generate missing mass plot\n"; } 
+   TH1F *Smom = (TH1F*)data_rdf_raw.Filter(anacuts + hgcer_geom_cut + MMcut).Histo1D({"pdelta","",400,-20,10},"P.gtr.dp")->Clone();
+  Smom->GetXaxis()->SetTitle("pdelta");
+
+    //if(!hMM_norm || !hMM) {std::cout << "could not generate missing mass plot\n"; } 
   
   // Plotting and fitting the coin time histo
+  //TCanvas* c1 = new TCanvas("c", "c", 1000, 1000);
+  //Smom->Draw();
   TCanvas *ccoin = new TCanvas("ccoin","ccoin",1500,600);
   ccoin->Divide(2,1);  
   ccoin->cd(1);
