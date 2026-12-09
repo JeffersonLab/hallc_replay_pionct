@@ -45,7 +45,7 @@ static const TString detec = "hod";
 static const TString trig  = "T";
 static const TString shms  = "shms";
 
-static const UInt_t  nbars[nPlanes]        = {13, 13, 14, 18};
+static const UInt_t  nbars[nPlanes]        = {13, 13, 14, 21};
 static const TString planeNames[nPlanes]   = {"1x", "1y", "2x", "2y"};
 static const TString sideNames[nSides]     = {"pos", "neg"};
 static const TString signalNames[nSignals] = {"Adc", "Tdc"};
@@ -66,8 +66,8 @@ static const Double_t refAdcPulseTimeCutLow  = 300.0;  // Units of ns
 static const Double_t refAdcPulseTimeCutHigh = 370.0;  // Units of ns
 static const Double_t adcTdcTimeDiffCutLow   = 0.0; // Units of ns
 static const Double_t adcTdcTimeDiffCutHigh  = 100.0;  // Units of ns
-static const Double_t calEtotnormCutVal      = 0.7;    // Units of Normalized energy
-static const Double_t cerNpeSumCutVal        = 0.5;    // Units of NPE in aerogel
+static const Double_t calEtotnormCutVal      = 0.0;    // Units of Normalized energy (changed to 0. for pionct by mbedier) 
+static const Double_t cerNpeSumCutVal        = 0.0;    // Units of NPE in aerogel
 // static const Double_t adcTdcTimeDiffCutLow   = -6000.0;  // Units of ns
 // static const Double_t adcTdcTimeDiffCutHigh  = 1000.0;  // Units of ns
 

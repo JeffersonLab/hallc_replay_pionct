@@ -10,9 +10,9 @@ eHadCoinTime_Offset = 0.
 t_coin_trigNames="pTRIG1_ROC1 pTRIG3_ROC1 pTRIG1_ROC2 pTRIG3_ROC2"
 
 ; tdc cut is on pTRef2
-t_coin_trig_tdcrefcut = -7850.
+t_coin_trig_tdcrefcut = -7800.
 ; adc cut on pFADC_ROC2
-t_coin_trig_adcrefcut = -4500.     
+t_coin_trig_adcrefcut = -4450.     
 
 ;NOTE: pTRIG1_ROC1, pTRIG4_ROC1, pTRIG1_ROC2, pTRIG4_ROC2 (tdcTimeRaw),  are hard-coded in THcTrigDet.cxx class
 ;      These varibles and their indices are used for the coincidence time calculation, and should NOT change here.
@@ -32,11 +32,11 @@ t_coin_tdcNames = "h1X h1Y h2X h2Y h1T h2T hT1 hASUM hBSUM hCSUM hDSUM hPRLO hPR
 
 t_coin_TdcTimeWindowMin =    0,    0,    0,    0,    0,    0,    0,    0,    0,    0,
 			     0,    0,    0,    0,    0,    0, 1800,    0,    0,    0,
-			     0,    0,    0,    0,    0,    0,    0, 31750,    0,    31750,
+			     0,    0,    0,    0,    0,    0,    0, 6500,    0,    6500,
 			  4200,	   0, 	 0,    0, 4800,    0, 	 0, 8500,    0,    0,
 			  8000,    0, 	 0,    0,    0,    0, 	 0,    0,    0,	   0,
-			     0,    0, 	 0,    0,    0,    0, 	 0, 8500, 8700,    0,
-			  8700, 5500, 	 0,    0,    0,    0, 	 0,    0,    0,    0,
+			     0,    0, 	 0,    0,    0,    0, 	 0, 8500, 8400,    0,
+			  8400, 5500, 	 0,    0,    0,    0, 	 0,    0,    0,    0,
 			     0,    0, 	 0,    0,    0,    0, 	 0,    0,    0,    0,
 			     0,    0, 	 0,    0,    0,    0, 	 0,    0,    0,    0,
 			     0,    0, 	 0,    0,    0,    0, 	 0,    0,    0,    0,

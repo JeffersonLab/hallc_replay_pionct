@@ -113,7 +113,7 @@ g_ctp_hcal_calib_filename = "PARAM/HMS/CAL/RSIDIS_PHASEI/hcal_calib_3p642gev_16p
 # ----- ****************** --------
 # ----- ****************** --------
 25604-99999
-g_ctp_parm_filename       = "DBASE/COIN/general_rsidis_phaseII.param"
+g_ctp_parm_filename       = "DBASE/COIN/general_pionct2026.param"
 g_ctp_kinematics_filename = "DBASE/COIN/standard.kinematics"
 g_ctp_map_filename        = "MAPS/COIN/DETEC/coin_phaseII.map"
 g_ctp_hmap_filename       = "MAPS/HMS/DETEC/STACK/hms_stack.map"

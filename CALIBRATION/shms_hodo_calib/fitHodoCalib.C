@@ -131,8 +131,8 @@ void fitHodoCalib(TString filename,Int_t runNUM,Bool_t cosmic_flag=kFALSE)
   TString npdc_ypfp = "P.dc.yp_fp";
   
   //ePID CUT NOTICE
-  Double_t etrknrm_low_cut = 0.7;
-  Double_t npngcer_npeSum_low_cut = 0.5;
+  Double_t etrknrm_low_cut = 0.0;
+  Double_t npngcer_npeSum_low_cut = 0.0;
   Double_t betanotrack_low_cut = 0.5;
   Double_t betanotrack_hi_cut = 1.5;
 

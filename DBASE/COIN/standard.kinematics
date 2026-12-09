@@ -36094,7 +36094,7 @@ hpartmass = 0.000511
 ppartmass = 0.139
 
 29039 - 29039
-gpbeam = 10.7000
+gpbeam = 10.678000
 gtargmass_amu = 1.007825032
 htheta_lab = -23.150
 hpcentral = 3.772
@@ -36104,7 +36104,7 @@ hpartmass = 0.000511
 ppartmass = 0.139
 
 29040 - 29040
-gpbeam = 10.6000
+gpbeam = 10.678000
 gtargmass_amu = 1.007825032
 htheta_lab = -23.150
 hpcentral = 3.772
@@ -36114,7 +36114,7 @@ hpartmass = 0.000511
 ppartmass = 0.139
 
 29041 - 29041
-gpbeam = 10.6000
+gpbeam = 10.678000
 gtargmass_amu = 1.007825032
 htheta_lab = -23.150
 hpcentral = 3.772
@@ -36690,5 +36690,235 @@ htheta_lab = -29.480
 hpcentral = 2.707
 ptheta_lab = 9.060
 ppcentral = 7.784
+hpartmass = 0.000511
+ppartmass = 0.139
+
+29100 - 29100
+gpbeam = 10.6783
+gtargmass_amu = 0.000000000
+htheta_lab = -29.480
+hpcentral = 2.707
+ptheta_lab = 9.060
+ppcentral = 1.000
+hpartmass = 0.000511
+ppartmass = 0.139
+
+29101 - 29101
+gpbeam = 0.0000
+gtargmass_amu = 0.000000000
+htheta_lab = -44.960
+hpcentral = 2.707
+ptheta_lab = 26.640
+ppcentral = 1.000
+hpartmass = 0.000511
+ppartmass = 0.139
+
+29102 - 29102
+gpbeam = 0.0000
+gtargmass_amu = 0.000000000
+htheta_lab = -44.960
+hpcentral = 2.707
+ptheta_lab = 26.640
+ppcentral = 1.000
+hpartmass = 0.000511
+ppartmass = 0.139
+
+29103 - 29103
+gpbeam = 0.0000
+gtargmass_amu = 0.000000000
+htheta_lab = -44.960
+hpcentral = 2.707
+ptheta_lab = 26.640
+ppcentral = 1.000
+hpartmass = 0.000511
+ppartmass = 0.139
+
+29104 - 29104
+gpbeam = 0.0000
+gtargmass_amu = 0.000000000
+htheta_lab = -44.960
+hpcentral = 2.707
+ptheta_lab = 26.640
+ppcentral = 1.000
+hpartmass = 0.000511
+ppartmass = 0.139
+
+29105 - 29105
+gpbeam = 0.0000
+gtargmass_amu = 0.000000000
+htheta_lab = -44.960
+hpcentral = 2.707
+ptheta_lab = 26.640
+ppcentral = 1.000
+hpartmass = 0.000511
+ppartmass = 0.139
+
+29106 - 29106
+gpbeam = 0.0000
+gtargmass_amu = 0.000000000
+htheta_lab = -44.960
+hpcentral = 2.707
+ptheta_lab = 26.640
+ppcentral = 1.000
+hpartmass = 0.000511
+ppartmass = 0.139
+
+29107 - 29107
+gpbeam = 0.0000
+gtargmass_amu = 0.000000000
+htheta_lab = -44.960
+hpcentral = 2.707
+ptheta_lab = 26.640
+ppcentral = 1.000
+hpartmass = 0.000511
+ppartmass = 0.139
+
+29108 - 29108
+gpbeam = 0.0000
+gtargmass_amu = 0.000000000
+htheta_lab = -44.960
+hpcentral = 2.707
+ptheta_lab = 26.640
+ppcentral = 1.000
+hpartmass = 0.000511
+ppartmass = 0.139
+
+29109 - 29109
+gpbeam = 0.0000
+gtargmass_amu = 0.000000000
+htheta_lab = -44.960
+hpcentral = 2.707
+ptheta_lab = 26.640
+ppcentral = 1.000
+hpartmass = 0.000511
+ppartmass = 0.139
+
+29110 - 29110
+gpbeam = 0.0000
+gtargmass_amu = 0.000000000
+htheta_lab = -44.960
+hpcentral = 2.707
+ptheta_lab = 26.640
+ppcentral = 1.000
+hpartmass = 0.000511
+ppartmass = 0.139
+
+29111 - 29111
+gpbeam = 0.0000
+gtargmass_amu = 0.000000000
+htheta_lab = -44.960
+hpcentral = 2.707
+ptheta_lab = 26.640
+ppcentral = 1.000
+hpartmass = 0.000511
+ppartmass = 0.139
+
+29112 - 29112
+gpbeam = 0.0000
+gtargmass_amu = 0.000000000
+htheta_lab = -44.960
+hpcentral = 2.707
+ptheta_lab = 26.640
+ppcentral = 1.000
+hpartmass = 0.000511
+ppartmass = 0.139
+
+29114 - 29114
+gpbeam = 0.0000
+gtargmass_amu = 0.000000000
+htheta_lab = -44.960
+hpcentral = 2.707
+ptheta_lab = 26.640
+ppcentral = 1.000
+hpartmass = 0.000511
+ppartmass = 0.139
+
+29115 - 29115
+gpbeam = 0.0000
+gtargmass_amu = 0.000000000
+htheta_lab = -44.960
+hpcentral = 2.707
+ptheta_lab = 26.640
+ppcentral = 1.000
+hpartmass = 0.000511
+ppartmass = 0.139
+
+29116 - 29116
+gpbeam = 0.0000
+gtargmass_amu = 0.000000000
+htheta_lab = -44.960
+hpcentral = 2.707
+ptheta_lab = 26.640
+ppcentral = 1.000
+hpartmass = 0.000511
+ppartmass = 0.139
+
+29117 - 29117
+gpbeam = 0.0000
+gtargmass_amu = 0.000000000
+htheta_lab = -44.960
+hpcentral = 2.707
+ptheta_lab = 26.640
+ppcentral = 1.000
+hpartmass = 0.000511
+ppartmass = 0.139
+
+29118 - 29118
+gpbeam = 0.0000
+gtargmass_amu = 0.000000000
+htheta_lab = -44.960
+hpcentral = 2.707
+ptheta_lab = 26.640
+ppcentral = 1.000
+hpartmass = 0.000511
+ppartmass = 0.139
+
+29119 - 29119
+gpbeam = 0.0000
+gtargmass_amu = 0.000000000
+htheta_lab = -44.960
+hpcentral = 2.707
+ptheta_lab = 26.640
+ppcentral = 1.000
+hpartmass = 0.000511
+ppartmass = 0.139
+
+29122 - 29122
+gpbeam = 0.0000
+gtargmass_amu = 0.000000000
+htheta_lab = -44.960
+hpcentral = 2.707
+ptheta_lab = 26.640
+ppcentral = 1.000
+hpartmass = 0.000511
+ppartmass = 0.139
+
+29124 - 29124
+gpbeam = 0.0000
+gtargmass_amu = 0.000000000
+htheta_lab = -44.960
+hpcentral = 2.707
+ptheta_lab = 26.640
+ppcentral = 1.000
+hpartmass = 0.000511
+ppartmass = 0.139
+
+29125 - 29125
+gpbeam = 0.0000
+gtargmass_amu = 0.000000000
+htheta_lab = -44.960
+hpcentral = 2.707
+ptheta_lab = 26.640
+ppcentral = 1.000
+hpartmass = 0.000511
+ppartmass = 0.139
+
+29126 - 29126
+gpbeam = 0.0000
+gtargmass_amu = 0.000000000
+htheta_lab = -44.960
+hpcentral = 2.707
+ptheta_lab = 26.640
+ppcentral = 1.000
 hpartmass = 0.000511
 ppartmass = 0.139

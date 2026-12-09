@@ -16,7 +16,7 @@ void getHists(){
         {0.529333E+08  ,0.698070E+08 , 0.901831E+08 ,0.107940E+09   }, 
         {0.439124E+08  , 0.574093E+08, 0.720899E+08  , 0.830087E+08 }, 
         {0.728296E+07 , 0.932229E+07 , 0.112390E+08  , 0.126556E+08 }, 
-        {0.636030E+06 , 0.800897E+06, 0.958776E+06  ,  0.107139E+07 }
+        {0.658885E+06 ,0.819971E+06 , 0.989659E+06  , 0.109743E+07 }
     };
     // parse together simc root files names from target name 
     TString trg[4] = {"H", "ld2", "C", "Cu"}; 
@@ -67,7 +67,7 @@ void getHists(){
                 hists[i][j]->Fill(mmnuc, Weight * normFacs[i][j] / 50000); 
                 histsQ2[i][j]->Fill(Q2, Weight * normFacs[i][j] / 50000);
                 histsW[i][j]->Fill(W, Weight * normFacs[i][j] / 50000);
-		histsEm[i][j]->Fill(Em, Weight * normFacs[i][j] / 50000);
+		histsEm[i][j]->Fill(Em - 0.9396, Weight * normFacs[i][j] / 50000);
 		
              }
             hists[i][j]->SetDirectory(fout); 

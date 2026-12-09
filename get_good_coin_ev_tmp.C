@@ -77,7 +77,7 @@ double getMMCut(TString tarName, TString QVal);
 bool is_50k = false;
 
 // Main function
-int get_good_coin_ev(int rnum,                 // Run number to analyze
+int get_good_coin_ev_tmp(int rnum,                 // Run number to analyze
 		     int nevent=-1,            // # of events replayed
 		     double descoinev=100000., // desired number of real coin events
 		     std::string indirroot="ROOTfiles", // Path to directory containing input ROOT file
@@ -144,19 +144,22 @@ double neutronMass = 0.939565;
 // simulated Em peaks (H: 1.373, C: 1.455, Cu: 1.471 GeV) all clustering
 // near the single-nucleon scale regardless of target mass.
 double Mrecoil = neutronMass;
-
-auto calc_em = [Ein, Mrecoil](double epx, double epy, double epz, double ep,
+double Mpr = 0.93827;
+auto calc_em = [Ein, Mpr, Mrecoil](double epx, double epy, double epz, double ep,
                                double ppx, double ppy, double ppz, double pp)
 {
   ROOT::Math::PxPyPzEVector Pe(0, 0, Ein, Ein);
   ROOT::Math::PxPyPzEVector Peprime(epx, epy, epz, ep);
-  ROOT::Math::PxPyPzEVector Pp(0, 0, 0, Mp);
+  ROOT::Math::PxPyPzEVector Pp(0, 0, 0, Mpr);
+  ROOT::Math::PxPyPzEVector Prec(0, 0, 0, Mrecoil);
+  //
   ROOT::Math::PxPyPzEVector Phadron(ppx, ppy, ppz, pp);
 
-  auto Pmiss = (Pe - Peprime + Pp) - Phadron;
+  auto Pmiss = (Pe - Peprime + Pp) - Phadron - Prec;
   double Pm = Pmiss.P();
+  
 
-  return sqrt(Pm*Pm + Mrecoil*Mrecoil);
+  return Pmiss.E();
 };
  
   //tarName = TrgMass < 2 ? "H" : (TrgMass < 11.5 ? "ld2" : (TrgMass < 60 ? "C" : "Cu") );
@@ -433,8 +436,8 @@ std::string MM="sqrt(-H.kin.primary.Q2+pow("+(std::string)Form("%f", MA)+",2)+.1
   hMM_norm->SetDirectory(fout);
   MMsim->SetStats(0);
   auto scalefac3 = hMM_norm->GetMaximum()/ MMsim->GetMaximum(); 
-  MMsim->Scale(scalefac3);
-
+  //MMsim->Scale(scalefac3);
+  MMsim->Scale(1./MMsim->Integral());
  
   hMM_norm->Draw("HIST");
   

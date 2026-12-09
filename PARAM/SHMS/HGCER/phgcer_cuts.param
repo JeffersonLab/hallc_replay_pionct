@@ -22,5 +22,11 @@ phgcer_adc_tdc_offset   =  200.0
 
 ; fall 2019 startup
 ; cut variable is P.hgcer.goodAdcTdcDiffTime
-phgcer_adcTimeWindowMin = -60.0, -60.0, -60.0, -60.0
-phgcer_adcTimeWindowMax =  80.0,  80.0,  80.0,  80.0
+
+;Determined by mbedier for pionct 2026 using run 29011 - Nov 2026
+
+phgcer_adcTimeWindowMin = -93.,  -89.0,  -89.0,  -89.0
+phgcer_adcTimeWindowMax = 53.6667,  57.6667,  57.6667, 57.6667
+
+;phgcer_adcTimeWindowMin = -1000.0, -1000.0, -1000.0, -1000.0
+;phgcer_adcTimeWindowMax =  1000.0,  1000.0,  1000.0,  1000.0

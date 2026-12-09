@@ -27,4 +27,5 @@ scratch
 # Symbolic links
 hcana
 
-.vscode/
+.vscode/raw/*.dat.0
+raw2/
