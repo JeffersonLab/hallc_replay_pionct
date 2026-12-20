@@ -20,8 +20,8 @@ void bedier_replay_production_shms_coin_all (Int_t RunNumber = 0, Int_t MaxEvent
 
   // Create file name patterns.
   //  const char* RunFileNamePattern = "coin_all_%05d.dat";
-    //const char* RunFileNamePattern = "rsidis_production_%05d.dat.0";
-  const char* RunFileNamePattern = "pionct_production_%05d.dat.%u";  
+    const char* RunFileNamePattern = "rsidis_production_%05d.dat.0";
+ // const char* RunFileNamePattern = "pionct_production_%05d.dat.%u";  
   vector<string> pathList;
   pathList.push_back(".");
   pathList.push_back("./raw");
@@ -29,7 +29,7 @@ void bedier_replay_production_shms_coin_all (Int_t RunNumber = 0, Int_t MaxEvent
   pathList.push_back("./cache");
   pathList.push_back("./raw2");
   //const char* RunFileNamePattern = "raw/coin_all_%05d.dat";
- const char* ROOTFileNamePattern = "ROOTfiles/shms_coin_replay_production_%d_%d.root";
+ const char* ROOTFileNamePattern = "ROOTfiles/shms_coin_replay_production_hodocalib_%d_%d.root";
   
   //const char* ROOTFileNamePattern = "ROOTfiles/rsidis_shms_coin_replay_production_%d_%d.root";
   // Load global parameters

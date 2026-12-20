@@ -1,7 +1,7 @@
 #include "MultiFileRun.h"
 
-void bedier_replay_production_coin_hElec_pProt (Int_t RunNumber = 0, Int_t MaxEvent = 0,
-					 Int_t FirstEvent = 1, Int_t MaxSegment = -1) {
+void bedier_replay_production_shms_coin_all_notiming_windows (Int_t RunNumber = 0, Int_t MaxEvent = 0, 
+					 Int_t FirstEvent = 1, Int_t MaxSegment =0 ) {
 
   // Get RunNumber and MaxEvent if not provided.
   if(RunNumber == 0) {
@@ -20,17 +20,18 @@ void bedier_replay_production_coin_hElec_pProt (Int_t RunNumber = 0, Int_t MaxEv
 
   // Create file name patterns.
   //  const char* RunFileNamePattern = "coin_all_%05d.dat";
-  //  const char* RunFileNamePattern = "lad_Production_%05d.dat.0";
-  const char* RunFileNamePattern = "pionct_production_%05d.dat.%u";  
+    const char* RunFileNamePattern = "rsidis_production_%05d.dat.0";
+ // const char* RunFileNamePattern = "pionct_production_%05d.dat.%u";  
   vector<string> pathList;
   pathList.push_back(".");
   pathList.push_back("./raw");
   pathList.push_back("./raw/../raw.copiedtotape");
   pathList.push_back("./cache");
-
+  pathList.push_back("./raw2");
   //const char* RunFileNamePattern = "raw/coin_all_%05d.dat";
-  const char* ROOTFileNamePattern = "ROOTfiles/coin_replay_nordf_production_%d_%d.root";
+ //const char* ROOTFileNamePattern = "ROOTfiles/shms_coin_replay_production_hodocalib_%d_%d.root";
   
+  const char* ROOTFileNamePattern = "ROOTfiles/rsidis_shms_coin_replay_production_%d_%d_timing_windows.root";
   // Load global parameters
   gHcParms->Define("gen_run_number", "Run Number", RunNumber);
   gHcParms->AddString("g_ctp_database_filename", "DBASE/COIN/standard.database");
@@ -312,12 +313,14 @@ void bedier_replay_production_coin_hElec_pProt (Int_t RunNumber = 0, Int_t MaxEv
 
       cout << "Segment " << iseg << " file " << codafilename
 	   << " not found. Finished building input file list." << endl;
-      break;
+     break;
     }
 
     cout << "codafilename = " << codafilename << endl;
     fileNames.emplace_back(codafilename.Data());
     iseg++;
+
+   
   }
 
   auto* run = new Podd::MultiFileRun( pathList, fileNames );
@@ -346,17 +349,17 @@ void bedier_replay_production_coin_hElec_pProt (Int_t RunNumber = 0, Int_t MaxEv
   analyzer->SetOutFile(ROOTFileName.Data());
   // Define DEF-file+
   // analyzer->SetOdefFile("DEF-files/COIN/PRODUCTION/coin_production_hElec_pProt.def");
-  analyzer->SetOdefFile("DEF-files/COIN/PRODUCTION/coin_production_hElec_pProt_light.def");
+  analyzer->SetOdefFile("DEF-files/SHMS/TIMING/no_timing_windows.def");
   // Define cuts file
   analyzer->SetCutFile("DEF-files/COIN/PRODUCTION/CUTS/coin_production_cuts.def");  // optional
   // File to record accounting information for cuts
-  analyzer->SetSummaryFile(Form("REPORT_OUTPUT/COIN/PRODUCTION/summary_production_%d_%d.report", RunNumber, MaxEvent));  // optional
+  //analyzer->SetSummaryFile(Form("REPORT_OUTPUT/COIN/PRODUCTION/summary_production_%d_%d.report", RunNumber, MaxEvent));  // optional
 
   // Start the actual analysis.
   analyzer->Process(run);
 
   // Create report file from template
-  analyzer->PrintReport("TEMPLATES/COIN/PRODUCTION/coin_production.template",
-  			Form("REPORT_OUTPUT/COIN/PRODUCTION/replay_coin_production_%d_%d.report", RunNumber, MaxEvent));  // optional
+  //analyzer->PrintReport("TEMPLATES/COIN/PRODUCTION/coin_production.template",
+  //			Form("REPORT_OUTPUT/COIN/PRODUCTION/replay_coin_production_%d_%d.report", RunNumber, MaxEvent));  // optional
 
 }

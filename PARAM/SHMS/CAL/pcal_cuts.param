@@ -75,17 +75,16 @@ pcal_arr_AdcTimeWindowMax = 99.9231, 95.9231, 97.9231, 109.923, 89.9231, 93.9231
 
 ;SHMS Calorimeter Cut parameters for removing timing windows
 
-pcal_adc_tdc_offset=200.
+;pcal_adc_tdc_offset=200.
 ; FADC pulse time window cuts
-
-;Wide open timing windows
+;
+;;Wide open timing windows
 ;pcal_pos_AdcTimeWindowMin = -1000., -1000., -1000., -1000., -1000., -1000., -1000., -1000., -1000., -1000., -1000., -1000., -1000., -1000.
 ;pcal_neg_AdcTimeWindowMin = -1000., -1000., -1000., -1000., -1000., -1000., -1000., -1000., -1000., -1000., -1000., -1000., -1000., -1000.
 ;
 ;pcal_pos_AdcTimeWindowMax = 1000., 1000., 1000., 1000., 1000., 1000., 1000., 1000., 1000., 1000., 1000., 1000., 1000., 1000.
 ;pcal_neg_AdcTimeWindowMax = 1000., 1000., 1000., 1000., 1000., 1000., 1000., 1000., 1000., 1000., 1000., 1000., 1000., 1000.
 ;
-;pcal_arr_adc_tdc_offset = 200.0
 ;;Wide open timing windows
 ;  pcal_arr_AdcTimeWindowMin = -1000.,-1000.,-1000.,-1000.,-1000.,-1000.,-1000.,-1000.,-1000.,-1000.,-1000.,-1000.,-1000.,-1000.,-1000.,-1000.,-1000.,-1000.,-1000.,-1000.,-1000.,-1000.,
 ;
@@ -113,7 +112,7 @@ pcal_adc_tdc_offset=200.
 ;                             -1000.,-1000.,-1000.,-1000.,-1000.,-1000.,-1000.,-1000.,-1000.,-1000.,-1000.,-1000.,-1000.,-1000.,-1000.,-1000.,-1000.,-1000.,-1000.,-1000.,-1000.,-1000.,
 ;                             -1000.,-1000.,-1000.,-1000.
 ;
-
+;
 ; Threshold on selecting good adc is dynamic pedestal+pcal_arr_AdcThreshold
 pcal_arr_AdcThreshold = 0.
 

@@ -11,7 +11,8 @@
 .nfs*
 *.root
 *.xpm
-
+# Files 
+SCRIPTS/COIN/PRODUCTION/bedier_replay_production_coin_hElec_pProt.C
 # Directories
 RAID
 REPORT_OUTPUT
@@ -23,6 +24,7 @@ raw
 raw.copiedtotape
 cache
 scratch
+bedier/
 
 # Symbolic links
 hcana

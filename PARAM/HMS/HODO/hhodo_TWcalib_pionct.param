@@ -1,6 +1,6 @@
 ;HMS Hodoscopes Output Parameter File: Run 29011
  
-hTDC_threshold=120.000000. ;units of mV 
+hTDC_threshold=120.000000 ;units of mV 
  
 ;Param c1-Pos
 ;          1x             1y             2x             2y 

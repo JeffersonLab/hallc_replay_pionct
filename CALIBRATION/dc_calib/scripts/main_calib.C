@@ -23,7 +23,7 @@ int main_calib()
   //DC_calib obj("SHMS", "../../../ROOTfiles/shms_replay_production_all_2774_-1.root", 2774, -1, "pid_elec"); 
   //  DC_calib obj("SHMS", "~/abishek/hallc_replay/ROOTfiles/shms_replay_production_all_1791_-1.root", 1791, 10000000, "pid_elec", "card");
     
-  DC_calib obj("SHMS", "../../../ROOTfiles/shms_coin_replay_production_29011_-1_uncal.root", 29011, -1, "pid_kFALSE", "card");                                                                                                        
+  DC_calib obj("HMS", "../../../ROOTfiles/hms_coin_replay_production_29011_-1_uncal.root", 29011, -1, "pid_kFALSE", "card");                                                                                                        
   //DC_calib obj("SHMS", "../../../bedier/calib/dc/shms/shms_29009_plus_29011.root", 29011, -1, "pid_kFALSE", "card");                                                                                                        
 
 //  DC_calib obj("HMS", "../../../bedier/calib/dc/hms/hms_29009_plus_29011.root", 29011, -1, "pid_kFALSE", "card");                                                                                                        
