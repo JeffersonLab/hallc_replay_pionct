@@ -153,6 +153,9 @@ void replay_production_coin_hElec_pProt (Int_t RunNumber = 0, Int_t MaxEvent = 0
   phelscaler->SetROC(8);
   //  phelscaler->SetUseFirstEvent(kTRUE);
   gHaEvtHandlers->Add(phelscaler);
+  //  phelscaler->SetROC(8);
+  //  phelscaler->SetUseFirstEvent(kTRUE);
+  //  gHaEvtHandlers->Add(phelscaler);
 
 
   
@@ -223,6 +226,7 @@ void replay_production_coin_hElec_pProt (Int_t RunNumber = 0, Int_t MaxEvent = 0
     //    hhelscaler->SetDebugFile("HHelScaler.txt");
     hhelscaler->SetROC(5);
     //    hhelscaler->SetUseFirstEvent(kTRUE);
+    hhelscaler->SetUseFirstEvent(kTRUE);
     gHaEvtHandlers->Add(hhelscaler);
 
   
